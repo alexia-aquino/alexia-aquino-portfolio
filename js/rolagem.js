@@ -58,7 +58,8 @@
     const total = document.documentElement.scrollHeight - innerHeight;
     const fim = total - comeco < FOLGA ? total : comeco; // a poucos pixels do fim é o fim
     const borda = s === contato && empilhado.matches ? fimAntesDoContato() : comeco - innerHeight;
-    return [Math.max(0, borda), fim];
+    // voltar para a abertura é voltar ao topo: com a barra do navegador aberta, a parada cortava o cabeçalho
+    return [s === secoes[1] && borda < 160 ? 0 : Math.max(0, borda), fim];
   }).filter((t, i) => !passagemLivre(secoes[i]) && !(secoes[i + 1] === contato && fechado()));
   // cada passo cai num pixel inteiro da tela: em frações, a seção fixa treme enquanto a outra desliza
   const noPixel = y => Math.round(y * devicePixelRatio) / devicePixelRatio;
