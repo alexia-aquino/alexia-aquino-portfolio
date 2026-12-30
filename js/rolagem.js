@@ -156,7 +156,14 @@
       : contato.getBoundingClientRect().top - innerHeight;         // quanto falta para o contato aparecer
     raiz.classList.toggle('antes-contato', falta > -FILETE && falta < FILETE * 2);
   };
-  ['scroll', 'resize'].forEach(e => addEventListener(e, antesDoContato, { passive: true }));
+  // em movimento ele fica sempre à vista (o slide termina inteiro); só some com a página parada
+  let esperaDoContato = 0;
+  addEventListener('scroll', () => {
+    raiz.classList.remove('antes-contato');
+    clearTimeout(esperaDoContato);
+    esperaDoContato = setTimeout(antesDoContato, 200);
+  }, { passive: true });
+  addEventListener('resize', antesDoContato, { passive: true });
   antesDoContato();
   const fechado = () => raiz.classList.contains('contato-fechado');
   const abrir = () => raiz.classList.remove('contato-fechado');
@@ -171,8 +178,14 @@
       if (semDedo && fechado() && scrollY >= raiz.scrollHeight - innerHeight - PERTO) abrir();
     }, 250);
   };
-  addEventListener('scroll', () => { fecharSeAcima(); abrirSeParada(); }, { passive: true });
-  addEventListener('touchstart', () => { porToque = true; semDedo = false; }, { passive: true });
+  let ultimaRolagem = 0;
+  addEventListener('scroll', () => { ultimaRolagem = performance.now(); fecharSeAcima(); abrirSeParada(); }, { passive: true });
+  addEventListener('touchstart', () => {
+    porToque = true; semDedo = false;
+    // dedo novo com a página já parada no fim: abre na hora, e este mesmo deslize leva ao contato
+    // (quem desliza várias vezes seguidas não dava tempo de a trava abrir sozinha)
+    if (fechado() && performance.now() - ultimaRolagem > 150 && scrollY >= raiz.scrollHeight - innerHeight - PERTO) abrir();
+  }, { passive: true });
   ['touchend', 'touchcancel'].forEach(e => addEventListener(e, () => { semDedo = true; abrirSeParada(); }, { passive: true }));
   ['wheel', 'keydown'].forEach(e => addEventListener(e, () => { porToque = false; abrir(); }, { capture: true, passive: true }));
   empilhado.addEventListener('change', abrir);
