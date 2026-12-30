@@ -1185,3 +1185,19 @@ html.carregando body * { animation-play-state: paused !important; }
 /* legendas escuras dentro da parte clara */
 .projetos .card-legenda::selection,
 .projetos .card-legenda ::selection { background: #fff; color: #181818; -webkit-text-fill-color: #181818; }
+
+/* toque: sem seção cobrindo seção entre os trabalhos e o "sobre mim", e com respiro entre as duas */
+@media (pointer: coarse) {
+  .projetos { position: relative; top: auto; padding-bottom: 6rem; }
+}
+/* texto do projeto em telas estreitas: título, subtítulo e corpo mais distintos, recuo proporcional */
+@media (max-width: 640px) {
+  .projeto-texto h2 { font-size: 1.25rem; }
+  .projeto-texto h2:has(+ .projeto-descricao) { margin-bottom: .75rem; }
+  .projeto-texto .projeto-descricao { margin-bottom: 0; padding-bottom: 1.5rem; }
+  .projeto-texto .projeto-descricao::after { content: ''; display: block; width: 4rem; margin: 1.5rem auto 0; border-top: 2px dotted #cfcfcf; }
+  .projeto-texto > div,
+  .projeto-texto > div > p:is([style*="left"], [style*="justify"]):not(.abertura, .vazio) { text-indent: 1.5em; }
+  .projeto-texto > div:is([style*="center"], [style*="right"]), .projeto-texto > div :is(ul, ol, p.abertura, p.vazio, p[style*="center"], p[style*="right"]) { text-indent: 0; }
+  .projeto-texto p.vazio { line-height: .7; }
+}

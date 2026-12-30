@@ -5,7 +5,9 @@
   // cada seção fica fixa enquanto a seguinte desliza por cima; se for mais alta que a tela,
   // só fixa depois de mostrar o final dela
   const secoes = [...document.querySelectorAll('main > section')]; // nem toda página tem
-  const fixas = secoes.filter((s, i) => i < secoes.length - 1);
+  // no toque só a abertura fica fixa: as demais seguem a inércia do aparelho, sem uma cobrir a outra
+  const noToque = matchMedia('(pointer: coarse)').matches;
+  const fixas = secoes.filter((s, i) => i < secoes.length - 1 && (!noToque || i === 0));
   const fixar = () => fixas.forEach(s => { s.style.top = `${Math.min(0, innerHeight - s.offsetHeight)}px`; });
   const observador = new ResizeObserver(fixar);
   fixas.forEach(s => observador.observe(s));
@@ -99,7 +101,7 @@
   // toque: na passagem entre seções, o deslize do dedo não rola a página aos poucos; um só
   // movimento leva à outra (senão o aparelho para no meio e o site completa depois)
   let toque = null;
-  addEventListener('touchstart', e => {
+  if (!noToque) addEventListener('touchstart', e => {
     const um = e.touches.length === 1 && !(window.visualViewport?.scale > 1.01); // pinça e zoom são do aparelho
     toque = um && !e.target.closest?.('dialog[open]') && !rolaPorDentro(e.target)
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY, de: scrollY, destino: null, livre: false } : null;
@@ -120,7 +122,7 @@
     if (!toque.feito && Math.abs(dy) > 12) { toque.feito = true; trocar(toque.destino); }
   }, { passive: false });
 
-  if (secoes.length > 1) {
+  if (secoes.length > 1 && !noToque) {
     let espera = 0, anterior = scrollY, descendo = true, tocando = false;
     const completar = () => {
       if (tocando || trocando || deslizando || 'arrastando' in document.documentElement.dataset) return;
