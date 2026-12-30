@@ -510,12 +510,14 @@ h1 span:first-child { font-size: 1.124em; line-height: .845; }
   justify-items: center;
   /* contato + rodapé fecham exatamente uma tela (contato.js mede o rodapé) */
   min-height: calc(100svh - var(--altura-rodape, 11rem));
-  box-shadow: 0 -2px 0 var(--fundo); /* cobre um fio claro de arredondamento, sem criar rolagem a mais */
   align-content: center;
   row-gap: clamp(1rem, 3svh, 1.75rem);
   padding: clamp(1.5rem, 4svh, 4rem) 1.5rem;
   background: var(--fundo);
 }
+/* cobre um fio claro de arredondamento no topo, sem criar rolagem a mais; só com o contato na tela
+   (rolagem.js), porque abaixo dela a mesma sombra vira uma borda escura no "sobre mim" */
+html.no-contato .contato { box-shadow: 0 -2px 0 var(--fundo); }
 .contato-titulo { font-weight: 400; text-align: center; }
 .contato-titulo span { display: block; }
 .contato-chamada { font-size: .75rem; font-weight: 600; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; }
@@ -1233,5 +1235,3 @@ html.contato-fechado #contato, html.contato-fechado .rodape { position: absolute
 
 /* topo da página (rolagem.js): sem o filete prata sob a abertura */
 @media (max-width: 800px), (orientation: portrait) { html.no-topo .projetos { opacity: 0; } }
-#contato, .rodape { transition: opacity .25s ease; }
-html.antes-contato #contato, html.antes-contato .rodape { opacity: 0; transition: none; }
