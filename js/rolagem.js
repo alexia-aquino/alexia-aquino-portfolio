@@ -9,6 +9,7 @@
   // com as colunas empilhadas, o "sobre mim" não cobre os trabalhos nem puxa a tela: a passagem segue a pessoa
   const empilhado = matchMedia('(max-width: 800px), (orientation: portrait)'); // a mesma condição do styles.css
   const passagemLivre = s => empilhado.matches && secoes[secoes.indexOf(s) + 1]?.id === 'sobre';
+  const contato = secoes.find(s => s.id === 'contato');
   const fixar = () => fixas.forEach(s => { s.style.top = passagemLivre(s) ? '' : `${Math.min(0, innerHeight - s.offsetHeight)}px`; });
   const observador = new ResizeObserver(fixar);
   fixas.forEach(s => observador.observe(s));
@@ -57,9 +58,8 @@
     const total = document.documentElement.scrollHeight - innerHeight;
     const fim = total - comeco < FOLGA ? total : comeco; // a poucos pixels do fim é o fim
     const borda = s === contato && empilhado.matches ? fimAntesDoContato() : comeco - innerHeight;
-    // abertura um pouco mais alta que a tela (barra do navegador aberta): voltar a ela é voltar ao topo
-    return [s === secoes[1] && borda < 120 ? 0 : Math.max(0, borda), fim];
-  }).filter((t, i) => !passagemLivre(secoes[i]));
+    return [Math.max(0, borda), fim];
+  }).filter((t, i) => !passagemLivre(secoes[i]) && !(secoes[i + 1] === contato && fechado()));
   // cada passo cai num pixel inteiro da tela: em frações, a seção fixa treme enquanto a outra desliza
   const noPixel = y => Math.round(y * devicePixelRatio) / devicePixelRatio;
   const animar = (ate, duracao, depois) => {
@@ -128,13 +128,6 @@
     if (!toque.feito && Math.abs(dy) > 12) { toque.feito = true; trocar(toque.destino); }
   }, { passive: false });
 
-  // trava das colunas empilhadas: o embalo de um deslize para no fim do "sobre mim";
-  // para ir ao contato é preciso um novo deslize, já começando no fim
-  const RECUO = 24; // pixels; só passa direto quem tocou com a página já parada no fim
-  let partida = null; // onde a página estava quando o dedo tocou
-  let emMovimento = false, ultimoMovimento = 0; // toque no meio do embalo não conta como novo deslize
-  addEventListener('scroll', () => { ultimoMovimento = performance.now(); }, { passive: true });
-  const contato = secoes.find(s => s.id === 'contato');
   // parar um pouco antes do contato: em telas reduzidas, a borda escura dele vaza uns pixels para cima
   const fimAntesDoContato = (altura = innerHeight) => Math.floor(inicioDe(contato) - altura) - 6;
   // a barra do navegador do celular some ou volta e muda a altura da tela: quem estava parado no fim continua nele
@@ -142,17 +135,31 @@
   addEventListener('resize', () => {
     const antes = alturaAnterior;
     alturaAnterior = innerHeight;
-    if (!contato || !empilhado.matches || antes === innerHeight || document.activeElement?.matches('input, textarea')) return;
+    if (!contato || !empilhado.matches || fechado() || antes === innerHeight || document.activeElement?.matches('input, textarea')) return;
     if (Math.abs(scrollY - fimAntesDoContato(antes)) <= 8) scrollTo({ top: fimAntesDoContato(), behavior: 'instant' });
   });
-  const trava = () => {
-    if (!contato || partida === null || !empilhado.matches) return null;
-    const fimDoAnterior = fimAntesDoContato();
-    const antesDoFim = partida < fimDoAnterior - RECUO || (emMovimento && partida <= fimDoAnterior + 2);
-    return antesDoFim ? fimDoAnterior : null;
+  // trava das colunas empilhadas: enquanto a pessoa está acima do fim do "sobre mim", a página acaba nele
+  // (contato e rodapé saem do fluxo), e o embalo não tem para onde ir. Parada no fim, eles voltam.
+  const PERTO = 80; // pixels; parar a essa distância do fim já abre o contato
+  const raiz = document.documentElement;
+  const fechado = () => raiz.classList.contains('contato-fechado');
+  const abrir = () => raiz.classList.remove('contato-fechado');
+  let porToque = false, semDedo = true, esperaDaTrava = 0; // com mouse e teclado não há embalo a segurar
+  const fecharSeAcima = () => {
+    if (!contato || !porToque || !empilhado.matches || trocando || fechado()) return;
+    if (scrollY < fimAntesDoContato() - PERTO) raiz.classList.add('contato-fechado');
   };
-  addEventListener('touchstart', () => { partida = scrollY; emMovimento = performance.now() - ultimoMovimento < 150; }, { passive: true });
-  ['wheel', 'keydown'].forEach(e => addEventListener(e, () => { partida = null; }, { passive: true }));
+  const abrirSeParada = () => {
+    clearTimeout(esperaDaTrava);
+    esperaDaTrava = setTimeout(() => {
+      if (semDedo && fechado() && scrollY >= raiz.scrollHeight - innerHeight - PERTO) abrir();
+    }, 250);
+  };
+  addEventListener('scroll', () => { fecharSeAcima(); abrirSeParada(); }, { passive: true });
+  addEventListener('touchstart', () => { porToque = true; semDedo = false; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(e => addEventListener(e, () => { semDedo = true; abrirSeParada(); }, { passive: true }));
+  ['wheel', 'keydown'].forEach(e => addEventListener(e, () => { porToque = false; abrir(); }, { capture: true, passive: true }));
+  empilhado.addEventListener('change', abrir);
 
   if (secoes.length > 1) {
     let espera = 0, anterior = scrollY, descendo = true, tocando = false;
@@ -160,8 +167,6 @@
       if (tocando || trocando || deslizando || 'arrastando' in document.documentElement.dataset) return;
       // com o teclado do celular aberto, a tela muda de tamanho: não puxar a página enquanto se digita
       if (document.activeElement?.matches('input, textarea')) return;
-      const limite = trava();
-      if (limite !== null && scrollY > limite + 2) { trocar(limite); return; }
       const meio = trocas().find(([inicio, fim]) => scrollY > inicio + 2 && scrollY < fim - 2);
       if (meio) trocar(descendo ? meio[1] : meio[0]);
     };
@@ -169,8 +174,6 @@
     addEventListener('scroll', () => {
       if (scrollY !== anterior) descendo = scrollY > anterior;
       anterior = scrollY;
-      const limite = trava();
-      if (limite !== null && !tocando && !trocando && scrollY > limite) scrollTo({ top: limite, behavior: 'instant' });
       agendar();
     }, { passive: true });
     addEventListener('touchstart', () => { tocando = true; }, { passive: true });
@@ -185,7 +188,8 @@
       if (!destino || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
       evento.preventDefault();
       parar();
-      partida = null; // o link leva aonde promete, sem trava
+      porToque = false;
+      abrir(); // o link leva aonde promete, sem trava
       history.pushState(null, '', link.getAttribute('href'));
 
       const comeco = secoes.includes(destino) ? inicioDe(destino) : destino.getBoundingClientRect().top + scrollY;
