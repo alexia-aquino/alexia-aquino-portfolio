@@ -1069,6 +1069,8 @@ h1 span + span { animation-delay: 1.3s; }
   .sobre { grid-template-columns: auto; justify-items: center; text-align: center; }
   .sobre-texto { display: contents; } /* deixa a foto entrar entre o título e os parágrafos */
   .sobre { padding: 8.25rem 2.25rem; } /* 1,25rem a mais, como as molduras */
+  /* a abertura cobre a tela mesmo com a barra do navegador recolhida; a sobra fica embaixo, sem mexer no conteúdo */
+  .hero { height: 100svh; height: 100lvh; padding-bottom: calc(clamp(2rem, 9svh, 8rem) + 100lvh - 100svh); }
   .sobre-titulo { order: 1; margin-inline: auto; }
   .sobre-palavras { order: 1; }
   .sobre .sobre-descricao,

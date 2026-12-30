@@ -57,7 +57,8 @@
     const total = document.documentElement.scrollHeight - innerHeight;
     const fim = total - comeco < FOLGA ? total : comeco; // a poucos pixels do fim é o fim
     const borda = s === contato && empilhado.matches ? fimAntesDoContato() : comeco - innerHeight;
-    return [Math.max(0, borda), fim];
+    // abertura um pouco mais alta que a tela (barra do navegador aberta): voltar a ela é voltar ao topo
+    return [s === secoes[1] && borda < 120 ? 0 : Math.max(0, borda), fim];
   }).filter((t, i) => !passagemLivre(secoes[i]));
   // cada passo cai num pixel inteiro da tela: em frações, a seção fixa treme enquanto a outra desliza
   const noPixel = y => Math.round(y * devicePixelRatio) / devicePixelRatio;
@@ -129,8 +130,10 @@
 
   // trava das colunas empilhadas: o embalo de um deslize para no fim do "sobre mim";
   // para ir ao contato é preciso um novo deslize, já começando no fim
-  const RECUO = 90; // pixels; cobre a barra do navegador do celular, que muda a altura da tela
+  const RECUO = 24; // pixels; só passa direto quem tocou com a página já parada no fim
   let partida = null; // onde a página estava quando o dedo tocou
+  let emMovimento = false, ultimoMovimento = 0; // toque no meio do embalo não conta como novo deslize
+  addEventListener('scroll', () => { ultimoMovimento = performance.now(); }, { passive: true });
   const contato = secoes.find(s => s.id === 'contato');
   // parar um pouco antes do contato: em telas reduzidas, a borda escura dele vaza uns pixels para cima
   const fimAntesDoContato = (altura = innerHeight) => Math.floor(inicioDe(contato) - altura) - 6;
@@ -145,9 +148,10 @@
   const trava = () => {
     if (!contato || partida === null || !empilhado.matches) return null;
     const fimDoAnterior = fimAntesDoContato();
-    return partida < fimDoAnterior - RECUO ? fimDoAnterior : null;
+    const antesDoFim = partida < fimDoAnterior - RECUO || (emMovimento && partida <= fimDoAnterior + 2);
+    return antesDoFim ? fimDoAnterior : null;
   };
-  addEventListener('touchstart', () => { partida = scrollY; }, { passive: true });
+  addEventListener('touchstart', () => { partida = scrollY; emMovimento = performance.now() - ultimoMovimento < 150; }, { passive: true });
   ['wheel', 'keydown'].forEach(e => addEventListener(e, () => { partida = null; }, { passive: true }));
 
   if (secoes.length > 1) {
