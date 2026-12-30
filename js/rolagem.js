@@ -112,8 +112,9 @@
     const um = e.touches.length === 1 && !(window.visualViewport?.scale > 1.01); // pinça e zoom são do aparelho
     toque = um && !e.target.closest?.('dialog[open]') && !rolaPorDentro(e.target)
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY, de: scrollY, destino: null, livre: false } : null;
-    // trava fechada e dedo novo perto do fim: este deslize para cima sai dela (ver abaixo)
-    if (toque) toque.naParede = fechado() && performance.now() - ultimaRolagem > 150
+    // trava fechada e dedo novo perto do fim: este deslize para cima sai dela (ver abaixo), mesmo
+    // com a página ainda em movimento; o embalo sozinho continua sem passar
+    if (toque) toque.naParede = fechado()
       && document.documentElement.scrollHeight - innerHeight - scrollY < SAIDA;
   }, { passive: true });
   addEventListener('touchmove', e => {
@@ -162,6 +163,7 @@
   let porToque = false, semDedo = true, esperaDaTrava = 0; // com mouse e teclado não há embalo a segurar
   const fecharSeAcima = () => {
     if (!contato || !porToque || !empilhado.matches || trocando || fechado()) return;
+    if (!semDedo && toque?.naParede) return; // saindo da trava neste deslize: não fechar de novo
     if (scrollY < fimAntesDoContato() - PERTO) raiz.classList.add('contato-fechado');
   };
   const abrirSeParada = () => {
