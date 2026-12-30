@@ -112,13 +112,18 @@
     const um = e.touches.length === 1 && !(window.visualViewport?.scale > 1.01); // pinça e zoom são do aparelho
     toque = um && !e.target.closest?.('dialog[open]') && !rolaPorDentro(e.target)
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY, de: scrollY, destino: null, livre: false } : null;
+    // trava fechada e dedo novo perto do fim: este deslize para cima sai dela (ver abaixo)
+    if (toque) toque.naParede = fechado() && performance.now() - ultimaRolagem > 150
+      && document.documentElement.scrollHeight - innerHeight - scrollY < SAIDA;
   }, { passive: true });
   addEventListener('touchmove', e => {
     if (!toque || toque.livre || e.touches.length > 1) return;
     const dx = e.touches[0].clientX - toque.x, dy = e.touches[0].clientY - toque.y;
     if (toque.destino === null) {
       if (!dy || Math.abs(dx) > Math.abs(dy)) return;
-      for (const [inicio, fim] of trocas()) {
+      // saída garantida da trava: não depende de espera nem da altura exata que o celular informa
+      if (toque.naParede && dy < 0) { abrir(); toque.destino = trocas().at(-1)[1]; }
+      if (toque.destino === null) for (const [inicio, fim] of trocas()) {
         if (dy < 0 && toque.de >= inicio - 2 && toque.de < fim - 2) toque.destino = fim;
         else if (dy > 0 && toque.de > inicio + 2 && toque.de <= fim + 2) toque.destino = inicio;
         if (toque.destino !== null) break;
@@ -142,6 +147,7 @@
   // trava das colunas empilhadas: enquanto a pessoa está acima do fim do "sobre mim", a página acaba nele
   // (contato e rodapé saem do fluxo), e o embalo não tem para onde ir. Parada no fim, eles voltam.
   const PERTO = 80; // pixels; parar a essa distância do fim já abre o contato
+  const SAIDA = 200; // pixels; um deslize para cima iniciado a essa distância do fim leva ao contato
   const raiz = document.documentElement;
   // no topo, a seção de baixo não é desenhada: o Safari deixa aparecer um filete dela sob a abertura
   const noTopo = () => raiz.classList.toggle('no-topo', scrollY < 12);
