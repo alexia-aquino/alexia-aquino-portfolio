@@ -152,7 +152,7 @@
     }
     function tick(t) {
       raf = 0;
-      if (last !== null) elapsed += Math.min(t - last, 100);
+      if (last !== null) elapsed += Math.min(t - last, 100) * (matchMedia('(max-width: 800px), (orientation: portrait)').matches ? 1.6 : 1);
       last = t;
       frame = loop ? Math.floor(elapsed * FPS / 1000) % FRAMES : quadroEm(elapsed / 1000);
       if (frame !== shown && (!LEVE || t - desenhado >= INTERVALO || frame >= FRAMES - 1)) { desenhado = t; draw(); }

@@ -2,7 +2,8 @@
    o lugar dela no cabeçalho. Aparece uma vez por visita; as animações de abertura esperam por ele.
    Vai no <head>, sem "defer". */
 (() => {
-  const PREENCHE = 1900, MAXIMO = 4500, VOO = 1200;  // em milissegundos
+  const empilhado = matchMedia('(max-width: 800px), (orientation: portrait)').matches; // no celular tudo corre mais depressa
+  const PREENCHE = empilhado ? 1000 : 1900, MAXIMO = 4500, VOO = empilhado ? 700 : 1200;  // em milissegundos
   try {
     if (sessionStorage.getItem('ja-carregou')) return;
     sessionStorage.setItem('ja-carregou', '1');

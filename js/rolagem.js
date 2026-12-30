@@ -72,7 +72,7 @@
     };
     quadro = requestAnimationFrame(passo);
   };
-  const trocar = ate => { parar(); trocando = true; animar(ate, TRANSICAO); };
+  const trocar = ate => { parar(); trocando = true; animar(ate, empilhado.matches ? 500 : TRANSICAO); };
 
   addEventListener('wheel', e => {
     // zoom (ctrl), rolagem lateral e caixas com rolagem própria continuam com o navegador
@@ -134,7 +134,7 @@
       const meio = trocas().find(([inicio, fim]) => scrollY > inicio + 2 && scrollY < fim - 2);
       if (meio) trocar(descendo ? meio[1] : meio[0]);
     };
-    const agendar = () => { clearTimeout(espera); espera = setTimeout(completar, 150); };
+    const agendar = () => { clearTimeout(espera); espera = setTimeout(completar, empilhado.matches ? 60 : 150); };
     addEventListener('scroll', () => {
       if (scrollY !== anterior) descendo = scrollY > anterior;
       anterior = scrollY;
@@ -159,7 +159,7 @@
       // a poucos pixels do fim é o fim: o arredondamento deixaria um filete da seção de cima
       const ate = total - comeco < FOLGA ? total : comeco;
       trocando = true;
-      animar(ate, DURACAO, () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); }); // para quem usa teclado
+      animar(ate, empilhado.matches ? 700 : DURACAO, () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); }); // para quem usa teclado
     });
   });
 })();
