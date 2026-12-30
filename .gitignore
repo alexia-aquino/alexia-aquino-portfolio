@@ -1,0 +1,13 @@
+# fica so no computador
+arquivo/
+data/anteriores/
+_tmp*/
+
+# gerenciador e ferramentas de publicacao: nao vao para o GitHub
+admin/
+servidor.py
+gerenciador.bat
+GERENCIADOR.md
+publicar.bat
+filtrar_publicacao.py
+skills-lock.json

@@ -1,0 +1,38 @@
+[
+  {
+    "ano": 2025,
+    "ordem": "2025-09-26",
+    "tipo": "Exposição de arte",
+    "instituicao": "UERJ",
+    "titulo": "Exposição “Qual é a escrita que uma superfície plástica solicita?”",
+    "resumo": "Exposição coletiva com curadoria de Marcelo Lins e Ana Carla Soler, em que participei como artista e assistente de curadoria.",
+    "data": "26/09 a 22/10/2025",
+    "local": "Galeria da Passagem, UERJ",
+    "imagem": "assets/img/fotos/exposicao-QEUSPS.webp",
+    "alt": "Cartaz da exposição “Qual é a escrita que uma superfície plástica solicita?”, na Galeria da Passagem da UERJ"
+  },
+  {
+    "ano": 2024,
+    "ordem": "2024",
+    "tipo": "Apresentação acadêmica",
+    "instituicao": "UERJ",
+    "titulo": "26ª Mostra de Extensão · UERJ Sem Muros",
+    "resumo": "Como bolsista de extensão, apresentei o projeto “Qual é a escrita que uma superfície plástica solicita?” na 33ª UERJ Sem Muros e desenvolvi o pôster.",
+    "data": "",
+    "local": "UERJ",
+    "imagem": "assets/img/fotos/usm-my5wu1r3.webp",
+    "alt": "Alexia ao lado do banner do projeto “Qual é a escrita que uma superfície plástica solicita?”, na 26ª Mostra de Extensão UERJ"
+  },
+  {
+    "ano": 2023,
+    "ordem": "2023",
+    "tipo": "Exposição de arte",
+    "instituicao": "UERJ",
+    "titulo": "Olha Geral 2023",
+    "resumo": "Participei como artista desta exposição coletiva, com curadoria de Renata Gesomino, Ricardo Tamm e Tamara Quírico e organização de Analu Cunha. A obra selecionada para ser exposta foi \"Ser-peso\" (2022).",
+    "data": "",
+    "local": "UERJ",
+    "imagem": "assets/img/fotos/olha-geral-2023.webp",
+    "alt": "Cartaz da exposição Olha Geral 2023, da UERJ"
+  }
+]

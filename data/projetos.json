@@ -1,0 +1,622 @@
+{
+  "categorias": [
+    {
+      "id": "design",
+      "nome": "Design",
+      "area": "gráfico & impresso",
+      "capa": {
+        "src": "assets/img/capas/capa-design.webp",
+        "alt": "Design: envelopes e capas do projeto Meu Guarda Documentos, da Prefeitura de Mesquita",
+        "largura": 742,
+        "altura": 1100
+      }
+    },
+    {
+      "id": "interfaces",
+      "nome": "Interfaces",
+      "area": "ux/ui & full-stack",
+      "capa": {
+        "src": "assets/img/capas/capa-ux.webp",
+        "alt": "UX/UI: telas do sistema da clínica Mediora em notebook, tablets e celular",
+        "largura": 1140,
+        "altura": 1700
+      }
+    },
+    {
+      "id": "artes",
+      "nome": "Artes",
+      "area": "digitais & manuais",
+      "capa": {
+        "src": "assets/img/capas/capa-artes.webp",
+        "alt": "Artes: ilustração de um cachorro de balão vermelho cercado por alfinetes, em fundo amarelo",
+        "largura": 742,
+        "altura": 1100
+      }
+    }
+  ],
+  "projetos": [
+    {
+      "id": "meu-guarda-documentos",
+      "titulo": "Meu Guarda Documentos",
+      "categoria": "design",
+      "capa": {
+        "src": "assets/img/projetos/meu-guarda-documentos/envelope-1-my5xm6j6.webp",
+        "alt": "Imagem do Envelope Meu Guarda-Documentos de Mesquita",
+        "largura": 1600,
+        "altura": 1200
+      },
+      "ficha": {
+        "ano": "2026",
+        "tipo": "Design de envelope, Material impresso",
+        "ferramentas": "Photoshop, Illustrator e Canva",
+        "papel": "Designer gráfico"
+      },
+      "blocos": [
+        {
+          "tipo": "texto",
+          "titulo": "O Design como instrumento de proteção e inclusão social",
+          "html": "<p style=\"text-align: left;\">Foi a partir dessa perspectiva que surgiu o Meu Guarda-Documentos, um envelope institucional desenvolvido para os serviços de Assistência Social da Prefeitura de Mesquita. O material foi pensado para auxiliar os munícipes na organização e conservação dos documentos solicitados para a oferta de serviços públicos, incluindo os de seus familiares ou acompanhantes, assim, agilizando o processo de atendimento.</p><p style=\"text-align: justify;\"><br></p><p style=\"text-align: justify;\">Além de sua função organizacional, o projeto busca ampliar o acesso a impressões coloridas e materiais de qualidade, considerando que promover o acesso a papéis de qualidade, impressão colorida e boa apresentação dos documentos também podem ser formas de inclusão. A monocromia gera desigualdades sociais.</p>",
+          "alinhar": "center",
+          "descricao": "Quando ter acesso a documentos coloridos deixa de ser um luxo estético para se tornar um instrumento de proteção social."
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Processo de desenvolvimento",
+          "html": "<p style=\"text-align: justify;\">Desenvolvido em colaboração com o coordenador do Centro Operacional de Controle da Assistência Social, Rodrigo Cesar, atuante da área da Psicologia unida à expertise do Serviço Social, o projeto partiu de uma necessidade básica: aplicar a funcionalidade de checklist que permita identificar documentos entregues ou faltantes para agilizar atendimentos.&nbsp;</p><p style=\"text-align: justify;\"><br></p><p style=\"text-align: justify;\">O material foi estruturado para possuir uma proposta visual limpa, objetiva e alinhada à identidade visual do município. A diagramção das informações, aliada ao uso de cores e símbolos como sinalizadores visuais, buscou facilitar a identificação dos documentos e tornar o material visulamente mais acessível, especialmente para o público idoso.</p><p style=\"text-align: justify;\"><br></p><p style=\"text-align: justify;\">Assim, o projeto Meu Guarda-Documentos explora como o Design Gráfico pode ir além da dimensão estética, contribuindo para soluções funcionais e mais acolhedoras no cotidiano dos serviços públicos.</p>",
+          "alinhar": "center",
+          "descricao": "O acesso aos serviços públicos também passa por pequenos detalhes que tornam o atendimento mais simples e organizado."
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/meu-guarda-documentos/envelope-2-my5xvo4t.webp",
+            "alt": "Uma ilustração de envelopes caindo sobre a tela",
+            "largura": 1792,
+            "altura": 2400
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/meu-guarda-documentos/envelope-4-my5y170s.webp",
+            "alt": "Demonstração da parte traseira e frontal do envelope",
+            "largura": 6000,
+            "altura": 5000
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/meu-guarda-documentos/envelope-3-my5y1yi5.webp",
+            "alt": "Um senhor munícipe posando com o envelope",
+            "largura": 2400,
+            "altura": 1352
+          }
+        }
+      ]
+    },
+    {
+      "id": "doceu",
+      "titulo": "Docéu",
+      "categoria": "design",
+      "oculto": false,
+      "capa": {
+        "src": "assets/img/projetos/doceu/doceu-projeto-my7yzzp4.webp",
+        "alt": "Capa do projeto Docéu",
+        "largura": 1600,
+        "altura": 1200
+      },
+      "ficha": {
+        "ano": "2026",
+        "tipo": "Identidade visual",
+        "ferramentas": "Photoshop, Illustrator",
+        "papel": "Designer gráfico"
+      },
+      "blocos": [
+        {
+          "tipo": "texto",
+          "titulo": "Entre o paladar e o céu",
+          "descricao": "Identidade visual para um ateliê de mini cake donuts artesanal nada convencional",
+          "html": "<p style=\"text-align: justify;\">A Docéu é um pequeno ateliê caseiro voltado para a venda delivery de mini donuts artesanais para eventos, festas e para matar a vontade de um docinho. A marca nasce com a proposta de entregar visualmente uma noção de maciez, doçura e delicadeza, buscando trazer essas palavras-chaves trabalhando com a ideia da nuvem e céu, explorando a concepção de \"massa fofa\" combinada à fantasia lúdica de uma maciez e sabor que leva às alturas, mesclando essas texturas à confeitaria artesanal e buscando inovar a paleta de cores e os elementos visuais tradicionais desse universo.</p>",
+          "alinhar": "center"
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/2-my6bb5ch.webp",
+            "alt": "Dois coelhos de nuvem avançando para um mini cake donuts",
+            "largura": 1937,
+            "altura": 732
+          }
+        },
+        {
+          "tipo": "grade",
+          "colunas": 3,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/doceu/3-my6bbje6.webp",
+              "alt": "Uma caixa de mini cake donuts de Dia dos Namorados",
+              "largura": 1080,
+              "altura": 1440
+            },
+            {
+              "src": "assets/img/projetos/doceu/4-my6bbjer.webp",
+              "alt": "Mini cake donuts de decoração romântica flutuando no céu",
+              "largura": 1792,
+              "altura": 2390
+            },
+            {
+              "src": "assets/img/projetos/doceu/5-my6bbjf6.webp",
+              "alt": "Mini cake donuts com o tema de \"Moranguinho\"",
+              "largura": 1792,
+              "altura": 2390
+            }
+          ]
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/6-my6beqek.webp",
+            "alt": "Rascunhos da logomarca e elementos",
+            "largura": 2752,
+            "altura": 1229
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/11-my6bll8c.webp",
+            "alt": "Paleta de cores do ateliê",
+            "largura": 2000,
+            "altura": 778
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/12-my6bnkb1.webp",
+            "alt": "Logo em negativo do ateliê",
+            "largura": 1937,
+            "altura": 669
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/7-my6bg2ms.webp",
+            "alt": "Bento design da apresentação do ateliê",
+            "largura": 2390,
+            "altura": 1792
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/8-my6bg9jg.webp",
+            "alt": "Demonstração do papel de visita",
+            "largura": 1937,
+            "altura": 732
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/9-copiar-my6bhz0x.webp",
+            "alt": "Mockup (imagem ilustrativa) de vários cartões de visitas",
+            "largura": 3542,
+            "altura": 1992
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/10-my6bldzq.webp",
+            "alt": "Material gráfico de mini cartões para o Dia dos Namorados",
+            "largura": 2000,
+            "altura": 778
+          }
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/doceu/13-my6bqp43.webp",
+              "alt": "Poster do ateliê com mini cake donuts com tema prata e preto",
+              "largura": 1792,
+              "altura": 2726
+            },
+            {
+              "src": "assets/img/projetos/doceu/14-my6bqp4r.webp",
+              "alt": "Post para o dia dos trabalhadores",
+              "largura": 1080,
+              "altura": 1350
+            }
+          ]
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/15-my6bv6qp.webp",
+            "alt": "Mockup do adesivo do ateliê",
+            "largura": 1937,
+            "altura": 898
+          }
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/doceu/16-my6bvfaw.webp",
+            "alt": "Mockup da embalagem delivery",
+            "largura": 2752,
+            "altura": 1536
+          }
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/doceu/17-my6bvtin.webp",
+              "alt": "Mockup de encomenda do dia dos namorados",
+              "largura": 1792,
+              "altura": 2390
+            },
+            {
+              "src": "assets/img/projetos/doceu/18-my6bvtj4.webp",
+              "alt": "Mockup de caixa de encomendas",
+              "largura": 2752,
+              "altura": 1536
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/doceu/19-my6bxfev.webp",
+              "alt": "Menu com valores e sabores",
+              "largura": 2480,
+              "altura": 3508
+            },
+            {
+              "src": "assets/img/projetos/doceu/20-my6bxffw.webp",
+              "alt": "Demonstração de stickers do ateliê",
+              "largura": 1639,
+              "altura": 1536
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risa-eyewear",
+      "titulo": "Risa Eyewear",
+      "categoria": "design",
+      "oculto": false,
+      "capa": {
+        "src": "assets/img/projetos/risa-eyewear/risa-projeto-my80j23w.webp",
+        "alt": "Capa da Risa Eyewear",
+        "largura": 1600,
+        "altura": 1200
+      },
+      "ficha": {
+        "ano": "2025",
+        "tipo": "Identidade visual, Fotografia still",
+        "ferramentas": "Photoshop, Illustrator",
+        "papel": "Designer gráfico, Content creator, Modelo"
+      },
+      "blocos": [
+        {
+          "tipo": "texto",
+          "titulo": "O gatinho mais fofo do mercado óptico",
+          "descricao": "Um olhar autêntico e divertido que rompe com o padrão tradicional das óticas",
+          "html": "A Risa Eyewear é um e-commerce de armações de óculos com presença focada na Shopee, guiado por uma curadoria especializada que alia pesquisa de tendências à seleção criteriosa de qualidade. Para se destacar da comunicação tradicional e sóbria do setor óptico, a identidade visual constrói um universo autêntico e divertido sem abrir mão da sofisticação e da organização, equilibrando elementos <em>kawaii</em> da cultura japonesa com o charme da estética retrô e nostálgica.",
+          "alinhar": "justify"
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/risa-eyewear/risa-3-my8w7p9c.webp",
+            "alt": "Gatinhos da logo com diferentes expressões",
+            "largura": 1920,
+            "altura": 525
+          }
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-1-my8vv2ur.webp",
+              "alt": "Quarta versão da logo em formato de sticker",
+              "largura": 3024,
+              "altura": 4032
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-2-my8vv2v7.webp",
+              "alt": "Poster da Risa com modelo",
+              "largura": 1975,
+              "altura": 3236
+            }
+          ]
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/risa-eyewear/risa-15-my8yihuf.webp",
+            "alt": "Demonstração do perfil no instagram com capas para Destaques nos stories",
+            "largura": 1919,
+            "altura": 475
+          }
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/risa-eyewear/gif-my8wt81y.gif",
+              "alt": "Gif do gatinho piscando",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-4-my8wtf9h.webp",
+              "alt": "Post de promoção",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-5-my8wtf9w.webp",
+              "alt": "Post da inauguração da loja na Shopee",
+              "largura": 1080,
+              "altura": 1350
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-8-my8y41w2.webp",
+              "alt": "Primeiro modelo da coleção Chroma",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-6-my8xyrsq.webp",
+              "alt": "Coleção Chroma",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-7-my8y41uw.webp",
+              "alt": "Segundo modelo da coleção Chroma",
+              "largura": 1080,
+              "altura": 1350
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-12-my8yel8l.webp",
+              "alt": "Imagem do óculos MiuMiu",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-14-my8yelas.webp",
+              "alt": "Imagem do óculos preto e rosa transparente",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-13-my8yelac.webp",
+              "alt": "Imagem do óculos transparente",
+              "largura": 1080,
+              "altura": 1350
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-9-my8yesk6.webp",
+              "alt": "Modelo com a armação MiuMiu",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-11-my8yesl4.webp",
+              "alt": "Modelo com a armação preto e rosa transparente",
+              "largura": 1080,
+              "altura": 1350
+            },
+            {
+              "src": "assets/img/projetos/risa-eyewear/risa-10-my8yeskp.webp",
+              "alt": "Modelo com a armação transparente",
+              "largura": 1080,
+              "altura": 1350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mediora",
+      "titulo": "Mediora",
+      "categoria": "interfaces",
+      "capa": {
+        "src": "assets/img/projetos/mediora/mediora-projeto-my69jbjj.webp",
+        "alt": "Capa do projeto Mediora",
+        "largura": 2400,
+        "altura": 1411
+      },
+      "ficha": {
+        "ano": "2025",
+        "tipo": "Sistema web",
+        "ferramentas": "Figma, React, Node.js, Photoshop",
+        "papel": "UI Design e Full-stack"
+      },
+      "blocos": [
+        {
+          "tipo": "texto",
+          "titulo": "O primeiro contato com o desenvolvimento full-stack e criação de interfaces",
+          "html": "<p style=\"text-align: justify;\">A Mediora surgiu de um projeto acadêmico com a proposta de desenvolver uma plataforma full-stack de uma instituição fictícia que oferece serviços para agendamento de consultas médicas online, com integração de previsão do tempo (OpenWeather) e consulta de CEP (ViaCEP). Com isso, nasce um sistema robusto de autenticação e com design responsivo. A aplicação foi desenvolvida para uma avaliação da disciplina Desenvolvimento Backend I, no curso de Análise e Desenvolvimento de Sistemas da Universidade Veiga de Almeida.</p><p style=\"text-align: justify;\"><br></p><p><a href=\"https://projeto-mediora.vercel.app/\" target=\"_blank\" rel=\"noopener\">Acesse o projeto clicando aqui</a>.</p>",
+          "alinhar": "center"
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Funcionalidades",
+          "descricao": "Segurança, integrações externas, banco de dados, interface e publicação na internet",
+          "html": "<ul style=\"text-align: justify;\"><li><strong>Arquitetura Full-Stack e persistência</strong>: API RESTful com método CRUD completo de agendamentos (<em>Create, Read, Update e Delete</em>), persistência relacional em SQLite (usuários e consultas) e validação dupla de dados (frontend e backend).<br><br></li><li><strong>Autenticação e segurança</strong>: Fluxo completo de cadastro e login, proteção de rotas privadas, controle de origem via CORS e gerenciamento seguro de variáveis de ambiente (.env).<br><br></li><li><strong>Integrações externas inteligentes</strong>: Autopreenchimento de endereço via ViaCEP e consulta automática de previsão climática para os agendamentos com a OpenWeather API.<br><br></li><li><strong>Interface Mobile-First e UI</strong>: Dashboard responsivo focado em usabilidade, com loading states e tratamento amigável de erros nas requisições.<br><br></li><li><strong>Deploy em produção</strong>: Aplicação publicada ponta a ponta na nuvem, integrando frontend na Vercel e backend no Render.</li></ul>",
+          "alinhar": "center"
+        },
+        {
+          "tipo": "texto",
+          "titulo": "User flow (fluxo de usuário)",
+          "descricao": "Mapa visual do caminho e das etapas que o usuário percorre no sistema",
+          "html": "",
+          "alinhar": "justify"
+        },
+        {
+          "tipo": "imagem",
+          "imagem": {
+            "src": "assets/img/projetos/mediora/mediora-user-flow-my7uwcu3.webp",
+            "alt": "User flow ",
+            "largura": 5096,
+            "altura": 3600
+          }
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Protótipo de média fidelidade",
+          "descricao": "Os planejamentos e rascunhos de telas",
+          "html": "",
+          "alinhar": "justify"
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/mediora/mediora-wireframe-1-my7ty0zh.webp",
+              "alt": "Wireframe de média fidelidade da página de login",
+              "largura": 1920,
+              "altura": 868
+            },
+            {
+              "src": "assets/img/projetos/mediora/mediora-wireframe-2-my7ty0zt.webp",
+              "alt": "Wireframe de média fidelidade da página inicial de cadastro de conta",
+              "largura": 1920,
+              "altura": 868
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/mediora/mediora-wireframe-4-my7tyd3i.webp",
+              "alt": "Wireframe de média fidelidade da página inicial com agendamentos",
+              "largura": 1920,
+              "altura": 868
+            },
+            {
+              "src": "assets/img/projetos/mediora/mediora-wireframe-3-my7tyd35.webp",
+              "alt": "Wireframe de média fidelidade de criar um novo agendamento",
+              "largura": 1920,
+              "altura": 868
+            }
+          ]
+        },
+        {
+          "tipo": "texto",
+          "titulo": "O deploy do sistema",
+          "descricao": "Como as telas foram lançadas",
+          "html": "",
+          "alinhar": "justify"
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/mediora/mediora-1-my7srqze.webp",
+              "alt": "Página de login sistema Mediora",
+              "largura": 1920,
+              "altura": 868
+            },
+            {
+              "src": "assets/img/projetos/mediora/mediora-4-my7ssx2h.webp",
+              "alt": "Página de cadastro de conta do sistema Mediora",
+              "largura": 1920,
+              "altura": 868
+            }
+          ]
+        },
+        {
+          "tipo": "grade",
+          "colunas": 2,
+          "imagens": [
+            {
+              "src": "assets/img/projetos/mediora/mediora-2-my7st81z.webp",
+              "alt": "Página inicial com agendamentos do sistema Mediora",
+              "largura": 1920,
+              "altura": 868
+            },
+            {
+              "src": "assets/img/projetos/mediora/mediora-3-my7t00a4.webp",
+              "alt": "Página para agendar consultas do sistema Mediora",
+              "largura": 1920,
+              "altura": 868
+            }
+          ]
+        },
+        {
+          "tipo": "texto",
+          "titulo": "Aprendizados",
+          "descricao": "Conhecimentos que conquistei executando o projeto",
+          "html": "<ul style=\"text-align: justify;\"><li><strong>Frontend reativo &amp; UI (Vue 3 + Tailwind CSS)</strong>: Desenvolvimento da interface com Vue 3 (<em>Composition API</em>) e Vite, aplicando estilização responsiva mobile-first com Tailwind CSS e tratamento estruturado de erros no cliente.<br><br></li><li><strong>Arquitetura rEST &amp; autenticação completa</strong>: Construção de API RESTful modular (<em>/api/auth, /api/appointments</em>) em Express, modelagem de dados (User e Appointment) com ORM e SQLite, padronização de erros no servidor e ciclo completo de JWT (cadastro, login e refresh token).<br><br></li><li><strong>Arquitetura monorepo e Fluxo Git</strong>: Organização de frontend e backend integrados em estrutura de monorepo, aplicando fluxo de versionamento com branches, <em>Pull Requests</em> e <em>.gitignore</em>.<br><br></li><li><strong>CI/CD, segurança e produção</strong>: Configuração de deploy contínuo (auto-deploy na Vercel e Render), proteção de <em>API keys</em> via variáveis de ambiente locais e em nuvem (sem credenciais fixas no código) e depuração de políticas <em>cross-origin</em> (CORS) na transição de localhost para produção.</li></ul>",
+          "alinhar": "center"
+        }
+      ],
+      "oculto": false
+    },
+    {
+      "id": "cachorro-de-balao",
+      "titulo": "Prestes à",
+      "categoria": "artes",
+      "capa": {
+        "src": "assets/img/projetos/cachorro-de-balao/prestes-a-my67nhu9.webp",
+        "alt": "prestes-a",
+        "largura": 1600,
+        "altura": 1200
+      },
+      "ficha": {
+        "ano": "2022",
+        "tipo": "Ilustração digital",
+        "ferramentas": "Photoshop",
+        "papel": "Ilustradora"
+      },
+      "blocos": [
+        {
+          "tipo": "texto",
+          "titulo": "Uma tentativa de traduzir um sintoma de ansiedade",
+          "html": "<p style=\"text-align: justify;\">\"Prestes a\" nasceu de dois sentimentos negativos: a globofobia (o medo excessivo, persistente e irracional de balões) mesclados com sintomas de ansiedade. A sensação persistente de se sentir uma bexiga — preste a chegar a um limite, prestes a estourar — transformavam movimentos corporais à sonoridade semelhante ao manuseio de bexigas artísticas, a pele parecia plástica, o inflamento soava real. Foi dado o início de um despertar criativo.</p><p style=\"text-align: justify;\"><br></p><p style=\"text-align: justify;\"><br></p><p style=\"text-align: left;\"><strong>Ficha técnica</strong></p><p style=\"text-align: left;\"><br></p><p style=\"text-align: left;\">Título: \"Prestes a\"</p><p style=\"text-align: left;\">Artista: Alexia Aquino</p><p style=\"text-align: left;\">Ano: 2022</p><p style=\"text-align: left;\">Técnica: Pintura digital — Photoshop</p><p style=\"text-align: left;\">Formato e resolução: PNG / 6000 × 4000 px</p>",
+          "alinhar": "center",
+          "descricao": "Quando o processo de se autoconhecer se manifesta através do uso de analogias e das cores"
+        }
+      ]
+    }
+  ],
+  "ordenadoPorData": true
+}
