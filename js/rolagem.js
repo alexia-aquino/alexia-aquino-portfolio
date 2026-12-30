@@ -143,6 +143,10 @@
   // (contato e rodapé saem do fluxo), e o embalo não tem para onde ir. Parada no fim, eles voltam.
   const PERTO = 80; // pixels; parar a essa distância do fim já abre o contato
   const raiz = document.documentElement;
+  // no topo, a seção de baixo não é desenhada: o Safari deixa aparecer um filete dela sob a abertura
+  const noTopo = () => raiz.classList.toggle('no-topo', scrollY < 12);
+  addEventListener('scroll', noTopo, { passive: true });
+  noTopo();
   const fechado = () => raiz.classList.contains('contato-fechado');
   const abrir = () => raiz.classList.remove('contato-fechado');
   let porToque = false, semDedo = true, esperaDaTrava = 0; // com mouse e teclado não há embalo a segurar

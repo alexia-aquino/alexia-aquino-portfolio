@@ -1230,3 +1230,6 @@ html.carregando main > section ~ section { visibility: hidden; }
 
 /* trava do contato (rolagem.js): fora do fluxo, sem reiniciar as animações dele */
 html.contato-fechado #contato, html.contato-fechado .rodape { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
+
+/* topo da página (rolagem.js): sem o filete prata sob a abertura */
+@media (max-width: 800px), (orientation: portrait) { html.no-topo .projetos { opacity: 0; } }
