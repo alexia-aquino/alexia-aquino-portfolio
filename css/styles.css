@@ -1233,3 +1233,7 @@ html.contato-fechado #contato, html.contato-fechado .rodape { position: absolute
 
 /* topo da página (rolagem.js): sem o filete prata sob a abertura */
 @media (max-width: 800px), (orientation: portrait) { html.no-topo .projetos { opacity: 0; } }
+@media (max-width: 800px), (orientation: portrait) {
+  #contato, .rodape { transition: opacity .25s ease; }
+  html.antes-contato #contato, html.antes-contato .rodape { opacity: 0; transition: none; }
+}

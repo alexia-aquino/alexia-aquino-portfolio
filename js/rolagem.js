@@ -147,6 +147,17 @@
   const noTopo = () => raiz.classList.toggle('no-topo', scrollY < 12);
   addEventListener('scroll', noTopo, { passive: true });
   noTopo();
+  // o mesmo no fim do "sobre mim": o contato só é desenhado quando já entrou de fato na tela
+  const FILETE = 110; // pixels; cobre a mudança de altura quando a barra do navegador recolhe
+  const antesDoContato = () => {
+    if (!contato) return;
+    const falta = raiz.classList.contains('contato-fechado')
+      ? raiz.scrollHeight - innerHeight - scrollY                  // a página acaba no "sobre mim"
+      : contato.getBoundingClientRect().top - innerHeight;         // quanto falta para o contato aparecer
+    raiz.classList.toggle('antes-contato', falta > -FILETE && falta < FILETE * 2);
+  };
+  ['scroll', 'resize'].forEach(e => addEventListener(e, antesDoContato, { passive: true }));
+  antesDoContato();
   const fechado = () => raiz.classList.contains('contato-fechado');
   const abrir = () => raiz.classList.remove('contato-fechado');
   let porToque = false, semDedo = true, esperaDaTrava = 0; // com mouse e teclado não há embalo a segurar
