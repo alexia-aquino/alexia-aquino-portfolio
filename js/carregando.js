@@ -3,7 +3,7 @@
    Vai no <head>, sem "defer". */
 (() => {
   const empilhado = matchMedia('(max-width: 800px), (orientation: portrait)').matches; // no celular tudo corre mais depressa
-  const PREENCHE = empilhado ? 1000 : 1900, MAXIMO = 4500, VOO = empilhado ? 700 : 1200;  // em milissegundos
+  const PREENCHE = empilhado ? 1500 : 1900, MAXIMO = 4500, VOO = empilhado ? 1000 : 1200;  // em milissegundos
   try {
     if (sessionStorage.getItem('ja-carregou')) return;
     sessionStorage.setItem('ja-carregou', '1');

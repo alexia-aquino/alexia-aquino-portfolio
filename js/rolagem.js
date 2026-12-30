@@ -66,13 +66,14 @@
     const passo = agora => {
       inicio ??= agora;
       const t = Math.min(1, (agora - inicio) / duracao);
-      scrollTo({ top: t < 1 ? noPixel(de + (ate - de) * suavizar(t)) : ate, behavior: 'instant' });
+      const curva = empilhado.matches ? (1 - Math.cos(Math.PI * t)) / 2 : suavizar(t); // no toque, sem arrancada
+      scrollTo({ top: t < 1 ? noPixel(de + (ate - de) * curva) : ate, behavior: 'instant' });
       if (t < 1) quadro = requestAnimationFrame(passo);
       else { trocando = false; depois?.(); }
     };
     quadro = requestAnimationFrame(passo);
   };
-  const trocar = ate => { parar(); trocando = true; animar(ate, empilhado.matches ? 500 : TRANSICAO); };
+  const trocar = ate => { parar(); trocando = true; animar(ate, empilhado.matches ? 800 : TRANSICAO); };
 
   addEventListener('wheel', e => {
     // zoom (ctrl), rolagem lateral e caixas com rolagem própria continuam com o navegador
@@ -159,7 +160,7 @@
       // a poucos pixels do fim é o fim: o arredondamento deixaria um filete da seção de cima
       const ate = total - comeco < FOLGA ? total : comeco;
       trocando = true;
-      animar(ate, empilhado.matches ? 700 : DURACAO, () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); }); // para quem usa teclado
+      animar(ate, empilhado.matches ? 1100 : DURACAO, () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); }); // para quem usa teclado
     });
   });
 })();
