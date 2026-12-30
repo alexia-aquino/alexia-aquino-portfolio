@@ -1213,9 +1213,9 @@ html.carregando body * { animation-play-state: paused !important; }
 /* durante o loading só a abertura existe atrás dele: no iPhone, a barra do navegador deixava ver a seção seguinte */
 html.carregando::before, html.carregado::before { bottom: auto; height: 100vh; height: 100lvh; }
 html.carregando main > section ~ section { visibility: hidden; }
-/* colunas empilhadas: contato e rodapé somam sempre a tela visível, mesmo quando a barra do navegador recolhe; texto dos projetos um pouco menor */
+/* colunas empilhadas: o contato ocupa a tela inteira; texto dos projetos um pouco menor */
 @media (max-width: 800px), (orientation: portrait) {
-  .contato { min-height: calc(100dvh - var(--altura-rodape, 11rem)); }
+  .contato { min-height: 100vh; min-height: 100lvh; } /* uma tela inteira, mesmo com a barra do navegador recolhida; o rodapé vem depois */
   .projeto-texto > div, .projeto-texto > div > p, .projeto-texto > div li { font-size: .9375rem; }
   /* à esquerda, a margem direita ficava quebrada no celular: justifica e separa as sílabas (centro e direita ficam como estão) */
   .projeto-texto > div:not([style*="text-align"]), .projeto-texto > div > p:not([style*="center"], [style*="right"]) { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; text-wrap: wrap; }
