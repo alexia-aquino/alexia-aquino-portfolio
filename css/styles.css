@@ -608,6 +608,17 @@ body:has(#contato) .rodape { row-gap: clamp(.75rem, 2svh, 1.25rem); padding-bloc
 @media (min-width: 801px) and (max-height: 700px) {
   body .rodape, body:has(#contato) .rodape { row-gap: 1.625rem; padding-block: 2.25rem; }
 }
+/* contato e rodapé têm o mesmo fundo: o respiro do topo do rodapé conta como margem de baixo, então
+   ele é somado em cima para o formulário ficar centralizado até a logo */
+@media (min-width: 801px) and (orientation: landscape) {
+  body .contato { padding-top: calc(clamp(1.5rem, 4svh, 4rem) + 3.25rem); }
+}
+@media (min-width: 801px) and (orientation: landscape) and (max-height: 700px) {
+  body .contato { padding-top: calc(clamp(1.5rem, 4svh, 4rem) + 2.25rem); }
+}
+@media (min-width: 801px) and (orientation: landscape) and (max-height: 660px) {
+  body .contato { padding-top: calc(1rem + 2.25rem); }
+}
 /* Barra de rolagem (barra.js): a área de pegar é mais larga que o traço desenhado */
 .barra-propria { scrollbar-width: none; }
 .barra-propria::-webkit-scrollbar { display: none; }
