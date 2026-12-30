@@ -5,10 +5,11 @@
   // cada seção fica fixa enquanto a seguinte desliza por cima; se for mais alta que a tela,
   // só fixa depois de mostrar o final dela
   const secoes = [...document.querySelectorAll('main > section')]; // nem toda página tem
-  // no toque só a abertura fica fixa: as demais seguem a inércia do aparelho, sem uma cobrir a outra
-  const noToque = matchMedia('(pointer: coarse)').matches;
-  const fixas = secoes.filter((s, i) => i < secoes.length - 1 && (!noToque || i === 0));
-  const fixar = () => fixas.forEach(s => { s.style.top = `${Math.min(0, innerHeight - s.offsetHeight)}px`; });
+  const fixas = secoes.filter((s, i) => i < secoes.length - 1);
+  // com as colunas empilhadas, o "sobre mim" não cobre os trabalhos nem puxa a tela: a passagem segue a pessoa
+  const empilhado = matchMedia('(max-width: 800px), (orientation: portrait)'); // a mesma condição do styles.css
+  const passagemLivre = s => empilhado.matches && secoes[secoes.indexOf(s) + 1]?.id === 'sobre';
+  const fixar = () => fixas.forEach(s => { s.style.top = passagemLivre(s) ? '' : `${Math.min(0, innerHeight - s.offsetHeight)}px`; });
   const observador = new ResizeObserver(fixar);
   fixas.forEach(s => observador.observe(s));
   addEventListener('resize', fixar);
@@ -18,6 +19,8 @@
     .reduce((soma, s) => soma + s.offsetHeight, secoes[0].parentElement.offsetTop);
 
   const DURACAO = 1300; // milissegundos
+  // contato + rodapé passam um pouco da tela em alguns celulares: até essa sobra, o destino é o fim da página
+  const FOLGA = 48; // pixels
   const suavizar = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; // acelera e freia
   let quadro = 0;
 
@@ -52,9 +55,9 @@
     const comeco = inicioDe(s);
     // uma seção mais baixa que a tela termina onde a página acaba
     const total = document.documentElement.scrollHeight - innerHeight;
-    const fim = total - comeco < 3 ? total : comeco; // a poucos pixels do fim é o fim
+    const fim = total - comeco < FOLGA ? total : comeco; // a poucos pixels do fim é o fim
     return [Math.max(0, comeco - innerHeight), fim];
-  });
+  }).filter((t, i) => !passagemLivre(secoes[i]));
   // cada passo cai num pixel inteiro da tela: em frações, a seção fixa treme enquanto a outra desliza
   const noPixel = y => Math.round(y * devicePixelRatio) / devicePixelRatio;
   const animar = (ate, duracao, depois) => {
@@ -101,7 +104,7 @@
   // toque: na passagem entre seções, o deslize do dedo não rola a página aos poucos; um só
   // movimento leva à outra (senão o aparelho para no meio e o site completa depois)
   let toque = null;
-  if (!noToque) addEventListener('touchstart', e => {
+  addEventListener('touchstart', e => {
     const um = e.touches.length === 1 && !(window.visualViewport?.scale > 1.01); // pinça e zoom são do aparelho
     toque = um && !e.target.closest?.('dialog[open]') && !rolaPorDentro(e.target)
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY, de: scrollY, destino: null, livre: false } : null;
@@ -122,7 +125,7 @@
     if (!toque.feito && Math.abs(dy) > 12) { toque.feito = true; trocar(toque.destino); }
   }, { passive: false });
 
-  if (secoes.length > 1 && !noToque) {
+  if (secoes.length > 1) {
     let espera = 0, anterior = scrollY, descendo = true, tocando = false;
     const completar = () => {
       if (tocando || trocando || deslizando || 'arrastando' in document.documentElement.dataset) return;
@@ -154,7 +157,7 @@
       const comeco = secoes.includes(destino) ? inicioDe(destino) : destino.getBoundingClientRect().top + scrollY;
       const total = document.documentElement.scrollHeight - innerHeight;
       // a poucos pixels do fim é o fim: o arredondamento deixaria um filete da seção de cima
-      const ate = total - comeco < 3 ? total : comeco;
+      const ate = total - comeco < FOLGA ? total : comeco;
       trocando = true;
       animar(ate, DURACAO, () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); }); // para quem usa teclado
     });

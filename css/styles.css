@@ -1186,9 +1186,9 @@ html.carregando body * { animation-play-state: paused !important; }
 .projetos .card-legenda::selection,
 .projetos .card-legenda ::selection { background: #fff; color: #181818; -webkit-text-fill-color: #181818; }
 
-/* toque: sem seção cobrindo seção entre os trabalhos e o "sobre mim", e com respiro entre as duas */
-@media (pointer: coarse) {
-  .projetos { position: relative; top: auto; padding-bottom: 6rem; }
+/* colunas empilhadas: o "sobre mim" vem depois dos trabalhos, sem cobrir (ver rolagem.js) */
+@media (max-width: 800px), (orientation: portrait) {
+  .projetos { position: relative; top: auto; padding-block: 2.5rem 6rem; }
 }
 /* texto do projeto em telas estreitas: título, subtítulo e corpo mais distintos, recuo proporcional */
 @media (max-width: 640px) {
