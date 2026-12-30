@@ -56,7 +56,8 @@
     // uma seção mais baixa que a tela termina onde a página acaba
     const total = document.documentElement.scrollHeight - innerHeight;
     const fim = total - comeco < FOLGA ? total : comeco; // a poucos pixels do fim é o fim
-    return [Math.max(0, comeco - innerHeight), fim];
+    const borda = s === contato && empilhado.matches ? fimAntesDoContato() : comeco - innerHeight;
+    return [Math.max(0, borda), fim];
   }).filter((t, i) => !passagemLivre(secoes[i]));
   // cada passo cai num pixel inteiro da tela: em frações, a seção fixa treme enquanto a outra desliza
   const noPixel = y => Math.round(y * devicePixelRatio) / devicePixelRatio;
@@ -126,12 +127,37 @@
     if (!toque.feito && Math.abs(dy) > 12) { toque.feito = true; trocar(toque.destino); }
   }, { passive: false });
 
+  // trava das colunas empilhadas: o embalo de um deslize para no fim do "sobre mim";
+  // para ir ao contato é preciso um novo deslize, já começando no fim
+  const RECUO = 90; // pixels; cobre a barra do navegador do celular, que muda a altura da tela
+  let partida = null; // onde a página estava quando o dedo tocou
+  const contato = secoes.find(s => s.id === 'contato');
+  // parar um pouco antes do contato: em telas reduzidas, a borda escura dele vaza uns pixels para cima
+  const fimAntesDoContato = (altura = innerHeight) => Math.floor(inicioDe(contato) - altura) - 6;
+  // a barra do navegador do celular some ou volta e muda a altura da tela: quem estava parado no fim continua nele
+  let alturaAnterior = innerHeight;
+  addEventListener('resize', () => {
+    const antes = alturaAnterior;
+    alturaAnterior = innerHeight;
+    if (!contato || !empilhado.matches || antes === innerHeight || document.activeElement?.matches('input, textarea')) return;
+    if (Math.abs(scrollY - fimAntesDoContato(antes)) <= 8) scrollTo({ top: fimAntesDoContato(), behavior: 'instant' });
+  });
+  const trava = () => {
+    if (!contato || partida === null || !empilhado.matches) return null;
+    const fimDoAnterior = fimAntesDoContato();
+    return partida < fimDoAnterior - RECUO ? fimDoAnterior : null;
+  };
+  addEventListener('touchstart', () => { partida = scrollY; }, { passive: true });
+  ['wheel', 'keydown'].forEach(e => addEventListener(e, () => { partida = null; }, { passive: true }));
+
   if (secoes.length > 1) {
     let espera = 0, anterior = scrollY, descendo = true, tocando = false;
     const completar = () => {
       if (tocando || trocando || deslizando || 'arrastando' in document.documentElement.dataset) return;
       // com o teclado do celular aberto, a tela muda de tamanho: não puxar a página enquanto se digita
       if (document.activeElement?.matches('input, textarea')) return;
+      const limite = trava();
+      if (limite !== null && scrollY > limite + 2) { trocar(limite); return; }
       const meio = trocas().find(([inicio, fim]) => scrollY > inicio + 2 && scrollY < fim - 2);
       if (meio) trocar(descendo ? meio[1] : meio[0]);
     };
@@ -139,6 +165,8 @@
     addEventListener('scroll', () => {
       if (scrollY !== anterior) descendo = scrollY > anterior;
       anterior = scrollY;
+      const limite = trava();
+      if (limite !== null && !tocando && !trocando && scrollY > limite) scrollTo({ top: limite, behavior: 'instant' });
       agendar();
     }, { passive: true });
     addEventListener('touchstart', () => { tocando = true; }, { passive: true });
@@ -153,6 +181,7 @@
       if (!destino || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
       evento.preventDefault();
       parar();
+      partida = null; // o link leva aonde promete, sem trava
       history.pushState(null, '', link.getAttribute('href'));
 
       const comeco = secoes.includes(destino) ? inicioDe(destino) : destino.getBoundingClientRect().top + scrollY;

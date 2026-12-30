@@ -499,8 +499,8 @@ h1 span:first-child { font-size: 1.124em; line-height: .845; }
 /* no celular e tablet em pé, a moldura fica à mesma distância dos quatro lados */
 @media (max-width: 800px), (orientation: portrait) {
   .moldura { inset-inline: 2.25rem; }
-  .moldura-topo { top: 2.25rem; }
-  .moldura-base { bottom: 2.25rem; }
+  .moldura-topo { top: 3.5rem; }
+  .moldura-base { bottom: 3.5rem; }
 }
 /* Contato: mais baixa que a tela, escura como a abertura; desliza por cima do "sobre mim" */
 .contato {
@@ -1068,11 +1068,12 @@ h1 span + span { animation-delay: 1.3s; }
   /* sobre mim: título, foto e só então o texto */
   .sobre { grid-template-columns: auto; justify-items: center; text-align: center; }
   .sobre-texto { display: contents; } /* deixa a foto entrar entre o título e os parágrafos */
-  .sobre { padding: 7rem 2.25rem; }
+  .sobre { padding: 8.25rem 2.25rem; } /* 1,25rem a mais, como as molduras */
   .sobre-titulo { order: 1; margin-inline: auto; }
   .sobre-palavras { order: 1; }
   .sobre .sobre-descricao,
   .sobre .sobre-botao { margin-top: 1rem; }
+  .sobre .sobre-botao { margin-top: 1.5rem; } /* o mesmo respiro da borda até o texto de "minha visão" */
   .sobre-chamada { padding-left: .4em; }
   /* a margem negativa desconta o branco acima do cabelo, dentro do arquivo da foto */
   .sobre-foto { --largura: min(100vw - 4.5rem, 26rem, 56svh); order: 2; height: auto; width: var(--largura); margin-top: calc(1.5rem - var(--largura) * .159); }
